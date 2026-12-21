@@ -2,13 +2,13 @@
   "id": "hero-shmero-points",
   "title": "Hero Shmero Points",
   "description": "A module to customize the name and display of hero points in Pathfinder2E and Starfinder2E",
-  "version": "4.1.2",
+  "version": "4.2.0",
   "authors": [{ "discord": "anathemort", "name": "anathemort" }],
   "bugs": "https://github.com/eryon/hero-shmero-points/issues",
   "changelog": "https://github.com/eryon/hero-shmero-points/blob/main/CHANGELOG.md",
   "compatibility": {
     "minimum": "14",
-    "verified": "14.364"
+    "verified": "14.371"
   },
   "download": "https://github.com/eryon/hero-shmero-points/releases/latest/download/module.zip",
   "esmodules": ["scripts/module.js"],
@@ -32,16 +32,16 @@
     "systems": [
       {
         "compatibility": {
-          "minimum": "8.2.0",
-          "verified": "8.2.0"
+          "minimum": "8.0.0",
+          "verified": "8.7.0"
         },
         "id": "pf2e",
         "type": "system"
       },
       {
         "compatibility": {
-          "minimum": "1.2.0",
-          "verified": "1.2.0"
+          "minimum": "1.0.0",
+          "verified": "1.7.0"
         },
         "id": "sf2e",
         "type": "system"

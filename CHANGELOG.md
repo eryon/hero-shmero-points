@@ -1,5 +1,15 @@
 # Hero Shmero Points Changelog
 
+## 4.2.0 - 2026-12-21
+
+### New Features
+
+- Verified compatibility with FoundryVTT 14.371 and {PF,SF} systems {8,1}.7.0
+
+### Fixes
+
+- Migrated settings to a shared base class and ApplicationV2
+
 ## 4.1.2 - 2026-06-17
 
 ### Fixes
