@@ -3,25 +3,26 @@
   "title": "Hero Shmero Points",
   "description": "A module to customize the name and display of hero points in Pathfinder2E and Starfinder2E",
   "version": "4.1.2",
-  "authors": [
-    {
-      "name": "anathemort",
-      "discord": "anathemort"
-    }
-  ],
+  "authors": [{ "discord": "anathemort", "name": "anathemort" }],
+  "bugs": "https://github.com/eryon/hero-shmero-points/issues",
+  "changelog": "https://github.com/eryon/hero-shmero-points/blob/main/CHANGELOG.md",
   "compatibility": {
     "minimum": "14",
     "verified": "14.364"
   },
-  "bugs": "https://github.com/eryon/hero-shmero-points/issues",
-  "changelog": "https://github.com/eryon/hero-shmero-points/blob/main/CHANGELOG.md",
-  "download": "https://github.com/eryon/hero-shmero-points/releases/download",
-  "esmodules": ["scripts/index.js"],
+  "download": "https://github.com/eryon/hero-shmero-points/releases/latest/download/module.zip",
+  "esmodules": ["scripts/module.js"],
+  "flags": {
+    "hotReload": {
+      "extensions": ["hbs", "json"],
+      "paths": ["lang", "templates"]
+    }
+  },
   "languages": [
     {
       "lang": "en",
       "name": "English",
-      "path": "static/lang/en.json"
+      "path": "lang/en.json"
     }
   ],
   "license": "https://github.com/eryon/hero-shmero-points/blob/main/LICENSE",
@@ -30,20 +31,20 @@
   "relationships": {
     "systems": [
       {
-        "id": "pf2e",
-        "type": "system",
         "compatibility": {
           "minimum": "8.2.0",
           "verified": "8.2.0"
-        }
+        },
+        "id": "pf2e",
+        "type": "system"
       },
       {
-        "id": "sf2e",
-        "type": "system",
         "compatibility": {
           "minimum": "1.2.0",
           "verified": "1.2.0"
-        }
+        },
+        "id": "sf2e",
+        "type": "system"
       }
     ]
   },

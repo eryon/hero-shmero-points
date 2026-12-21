@@ -1,14 +1,14 @@
-import { MODULE_ID } from '../index';
+import { MODULE_ID, modulePath } from '../constants.mjs';
 
 export class HeroPointSettings extends FormApplication {
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
       title: `${MODULE_ID}.Settings.Hero.MenuName`,
       id: 'hero-point-settings',
-      template: 'modules/hero-shmero-points/static/templates/settings.hbs',
+      template: modulePath('templates/settings.hbs'),
       height: 'auto',
       width: 600,
-      closeOnSubmit: true
+      closeOnSubmit: true,
     });
   }
 
@@ -20,7 +20,7 @@ export class HeroPointSettings extends FormApplication {
         ...setting,
         key,
         value,
-        isCheckbox: setting.type === Boolean
+        isCheckbox: setting.type === Boolean,
       };
     });
 
@@ -30,9 +30,13 @@ export class HeroPointSettings extends FormApplication {
   async _updateObject(event, data) {
     const keys = Object.keys(HeroPointSettings.heroPointSettings);
 
-    for(const key of keys) {
+    for (const key of keys) {
       if (data[key] === '') {
-        await game.settings.set(MODULE_ID, `HeroPoints.${key}`, game.i18n.localize(HeroPointSettings.heroPointSettings[key].default));
+        await game.settings.set(
+          MODULE_ID,
+          `HeroPoints.${key}`,
+          game.i18n.localize(HeroPointSettings.heroPointSettings[key].default),
+        );
       } else {
         await game.settings.set(MODULE_ID, `HeroPoints.${key}`, data[key]);
       }
@@ -56,7 +60,7 @@ export class HeroPointSettings extends FormApplication {
         default: game.i18n.localize(`${MODULE_ID}.Defaults.Hero.LabelSingular`),
         config: false,
         scope: 'world',
-        type: String
+        type: String,
       },
       LabelPlural: {
         name: `${MODULE_ID}.Settings.Hero.PluralName`,
@@ -64,7 +68,7 @@ export class HeroPointSettings extends FormApplication {
         default: game.i18n.localize(`${MODULE_ID}.Defaults.Hero.LabelPlural`),
         config: false,
         scope: 'world',
-        type: String
+        type: String,
       },
       Icon: {
         name: `${MODULE_ID}.Settings.Hero.IconName`,
@@ -72,7 +76,7 @@ export class HeroPointSettings extends FormApplication {
         default: 'fa-circle-h',
         config: false,
         scope: 'world',
-        type: String
+        type: String,
       },
       UseArticleAn: {
         name: `${MODULE_ID}.Settings.Hero.UseAnName`,
@@ -80,8 +84,8 @@ export class HeroPointSettings extends FormApplication {
         default: false,
         config: false,
         scope: 'world',
-        type: Boolean
-      }
+        type: Boolean,
+      },
     };
   }
 }

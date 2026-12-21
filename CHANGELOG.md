@@ -10,7 +10,7 @@
 
 ### New Features
 
-- Adds support for space-separated values, such as using a `fa-brands` icon (#6) 
+- Adds support for space-separated values, such as using a `fa-brands` icon (#6)
 
 ## 4.1.0 - 2026-06-15
 
@@ -40,7 +40,7 @@
 
 ### Fixes
 
-- Compatibility verified for FoundryVTT 13.351 and PF2e 7.10.1 
+- Compatibility verified for FoundryVTT 13.351 and PF2e 7.10.1
 - Restored compatibility with pf2e-hud
 
 ## 2.0.0 - 2025-06-10
@@ -64,7 +64,7 @@
 
 ### Changed
 
-- Refactored settings menu (old settings *should* be migrating)
+- Refactored settings menu (old settings _should_ be migrating)
 - Verified support for PF2e v6.9.0
 
 ## 0.2.0 - 2024-09-04

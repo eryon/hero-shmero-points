@@ -1,16 +1,15 @@
-import { HeroPointSettings } from './apps/hero-settings';
-import { MythicPointSettings } from './apps/mythic-settings';
-import { applyMigrations } from './migrations/migrations';
-
-export const MODULE_ID = 'hero-shmero-points';
+import { HeroPointSettings } from './apps/hero-settings.mjs';
+import { MythicPointSettings } from './apps/mythic-settings.mjs';
+import { MODULE_ID } from './constants.mjs';
+import { applyMigrations } from './migrations/migrations.mjs';
 
 const defaults = {
   HeroPoints: {
-    Icon: 'fa-circle-h'
+    Icon: 'fa-circle-h',
   },
   MythicPoints: {
-    Icon: 'fa-circle-m'
-  }
+    Icon: 'fa-circle-m',
+  },
 };
 
 Hooks.once('ready', async () => applyMigrations());
@@ -22,7 +21,7 @@ Hooks.once('i18nInit', () => {
     label: `${MODULE_ID}.Settings.Hero.MenuBtnLabel`,
     icon: `fa-solid ${defaults.HeroPoints.Icon}`,
     type: HeroPointSettings,
-    restricted: true
+    restricted: true,
   });
   HeroPointSettings.registerSettings();
 
@@ -32,7 +31,7 @@ Hooks.once('i18nInit', () => {
     label: `${MODULE_ID}.Settings.Mythic.MenuBtnLabel`,
     icon: `fa-solid ${defaults.MythicPoints.Icon}`,
     type: MythicPointSettings,
-    restricted: true
+    restricted: true,
   });
   MythicPointSettings.registerSettings();
 
@@ -45,14 +44,14 @@ Hooks.once('getChatMessageContextOptions', (html, opts) => {
   const opt = opts.find((e) =>
     mythic
       ? e.name === 'PF2E.RerollMenu.MythicPoint' || e.label === 'PF2E.RerollMenu.MythicPoint'
-      : e.name === 'PF2E.RerollMenu.HeroPoint' || e.label === 'PF2E.RerollMenu.HeroPoint'
+      : e.name === 'PF2E.RerollMenu.HeroPoint' || e.label === 'PF2E.RerollMenu.HeroPoint',
   );
   if (!opt) return;
 
   const defaultIcon = mythic ? defaults.MythicPoints.Icon : defaults.HeroPoints.Icon;
 
   foundry.utils.mergeObject(opt, {
-    icon: opt.icon.replace(new RegExp(`(fa-)?${defaultIcon.substring(3)}`), getIconName())
+    icon: opt.icon.replace(new RegExp(`(fa-)?${defaultIcon.substring(3)}`), getIconName()),
   });
 });
 
@@ -92,7 +91,7 @@ Hooks.once('setup', async () => {
       if (message.flavor.includes(defaults.HeroPoints.Icon)) {
         return message.update();
       }
-    })
+    }),
   );
 });
 
@@ -119,14 +118,14 @@ function applyLabelChanges() {
     defaults: defaults.HeroPoints,
     singular: game.settings.get(MODULE_ID, `HeroPoints.LabelSingular`) ?? defaults.HeroPoints.LabelSingular,
     plural: game.settings.get(MODULE_ID, `HeroPoints.LabelPlural`) ?? defaults.HeroPoints.LabelPlural,
-    useAn: game.settings.get(MODULE_ID, 'HeroPoints.UseArticleAn')
+    useAn: game.settings.get(MODULE_ID, 'HeroPoints.UseArticleAn'),
   });
 
   applyObjectChanges(game.i18n.translations, {
     defaults: defaults.MythicPoints,
     singular: game.settings.get(MODULE_ID, `MythicPoints.LabelSingular`) ?? defaults.MythicPoints.LabelSingular,
     plural: game.settings.get(MODULE_ID, `MythicPoints.LabelPlural`) ?? defaults.MythicPoints.LabelPlural,
-    useAn: game.settings.get(MODULE_ID, 'MythicPoints.UseArticleAn')
+    useAn: game.settings.get(MODULE_ID, 'MythicPoints.UseArticleAn'),
   });
 }
 

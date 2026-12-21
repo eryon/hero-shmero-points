@@ -1,4 +1,4 @@
-import { MODULE_ID } from '../index';
+import { MODULE_ID } from '../constants.mjs';
 
 export async function run() {
   await Promise.all([
@@ -7,7 +7,7 @@ export async function run() {
     remap('HeroPointIcon', 'HeroPoints.Icon'),
     remap('UseArticleAn', 'HeroPoints.UseArticleAn'),
     remove('hpLabel'),
-    remove('HeroPointsLabel')
+    remove('HeroPointsLabel'),
   ]);
 }
 

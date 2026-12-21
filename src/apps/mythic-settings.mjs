@@ -1,14 +1,14 @@
-import { MODULE_ID } from '../index';
+import { MODULE_ID, modulePath } from '../constants.mjs';
 
 export class MythicPointSettings extends FormApplication {
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
       title: `${MODULE_ID}.Settings.Mythic.MenuName`,
       id: 'mythic-point-settings',
-      template: 'modules/hero-shmero-points/static/templates/settings.hbs',
+      template: modulePath('templates/settings.hbs'),
       height: 'auto',
       width: 600,
-      closeOnSubmit: true
+      closeOnSubmit: true,
     });
   }
 
@@ -20,7 +20,7 @@ export class MythicPointSettings extends FormApplication {
         ...setting,
         key,
         value,
-        isCheckbox: setting.type === Boolean
+        isCheckbox: setting.type === Boolean,
       };
     });
 
@@ -30,9 +30,13 @@ export class MythicPointSettings extends FormApplication {
   async _updateObject(event, data) {
     const keys = Object.keys(MythicPointSettings.settings);
 
-    for(const key of keys) {
+    for (const key of keys) {
       if (data[key] === '') {
-        await game.settings.set(MODULE_ID, `MythicPoints.${key}`, game.i18n.localize(MythicPointSettings.settings[key].default));
+        await game.settings.set(
+          MODULE_ID,
+          `MythicPoints.${key}`,
+          game.i18n.localize(MythicPointSettings.settings[key].default),
+        );
       } else {
         await game.settings.set(MODULE_ID, `MythicPoints.${key}`, data[key]);
       }
@@ -56,7 +60,7 @@ export class MythicPointSettings extends FormApplication {
         default: game.i18n.localize(`${MODULE_ID}.Defaults.Mythic.LabelSingular`),
         config: false,
         scope: 'world',
-        type: String
+        type: String,
       },
       LabelPlural: {
         name: `${MODULE_ID}.Settings.Mythic.PluralName`,
@@ -64,7 +68,7 @@ export class MythicPointSettings extends FormApplication {
         default: game.i18n.localize(`${MODULE_ID}.Defaults.Mythic.LabelPlural`),
         config: false,
         scope: 'world',
-        type: String
+        type: String,
       },
       Icon: {
         name: `${MODULE_ID}.Settings.Mythic.IconName`,
@@ -72,7 +76,7 @@ export class MythicPointSettings extends FormApplication {
         default: 'fa-circle-m',
         config: false,
         scope: 'world',
-        type: String
+        type: String,
       },
       UseArticleAn: {
         name: `${MODULE_ID}.Settings.Mythic.UseAnName`,
@@ -80,8 +84,8 @@ export class MythicPointSettings extends FormApplication {
         default: false,
         config: false,
         scope: 'world',
-        type: Boolean
-      }
+        type: Boolean,
+      },
     };
   }
 }
