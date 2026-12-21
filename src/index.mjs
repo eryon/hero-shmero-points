@@ -1,14 +1,13 @@
-import { HeroPointSettings } from './apps/hero-settings.mjs';
-import { MythicPointSettings } from './apps/mythic-settings.mjs';
+import { HeroPointSettings, MythicPointSettings } from './apps/point-settings.mjs';
 import { MODULE_ID } from './constants.mjs';
 import { applyMigrations } from './migrations/migrations.mjs';
 
 const defaults = {
   HeroPoints: {
-    Icon: 'fa-circle-h',
+    Icon: HeroPointSettings.defaultIcon,
   },
   MythicPoints: {
-    Icon: 'fa-circle-m',
+    Icon: MythicPointSettings.defaultIcon,
   },
 };
 
@@ -39,7 +38,7 @@ Hooks.once('i18nInit', () => {
   applyLabelChanges();
 });
 
-Hooks.once('getChatMessageContextOptions', (html, opts) => {
+Hooks.once('getChatMessageContextOptions', (_, opts) => {
   const mythic = game.pf2e.settings.campaign.mythic !== 'disabled';
   const opt = opts.find((e) =>
     mythic
@@ -65,7 +64,7 @@ Hooks.on('renderCharacterSheetPF2e', () => {
   }
 });
 
-Hooks.on('renderChatMessageHTML', (message, html) => {
+Hooks.on('renderChatMessageHTML', (_, html) => {
   const mythic = game.pf2e.settings.campaign.mythic !== 'disabled';
   const icon = mythic ? defaults.MythicPoints.Icon : defaults.HeroPoints.Icon;
 
